@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Apply the preference before the stylesheet loads, including on refresh.
+  (() => {
+    let preference
+    try { preference = localStorage.getItem('st-theme') } catch {}
+    const mode = ['dark', 'light'].includes(preference)
+      ? preference
+      : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    document.documentElement.dataset.theme = mode
+    document.querySelector('meta[name=theme-color]').content = mode === 'dark' ? '#101b2b' : '#ffffff'
+  })()
+</script>
+<title>Specialist.travel | A redesign by Vedansh Joshi</title>
+<meta property="og:title" content="Specialist.travel | A redesign by Vedansh Joshi">
+<meta property="og:description" content="Try a sample lesson, answer a client question and explore a mobile redesign for travel professionals.">
+<meta name="description" content="Explore destination, cruise, resort and theme park training in this independent Specialist.travel homepage concept.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="valley.webp" as="image">
+<link rel="preload" href="italic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<aside class="concept">Independent concept by Vedansh Joshi <a href="https://specialist.travel/">Official site</a></aside>
+<header>
+ <div class="wrap bar">
+  <a href="./" class="brand" aria-label="Specialist.travel home"><img class="brand-light" src="mark.svg" alt=""><img class="brand-dark" src="mark-inverse.svg" alt="">specialist<span>.travel</span></a>
+  <nav id="nav" aria-label="Main">
+   <div class="drop"><button data-menu="categories" aria-expanded="false" aria-controls="categories">Courses <i data-icon="down"></i></button><div class="menu" id="categories" hidden></div></div>
+   <a href="#rewards">Rewards</a>
+   <div class="drop"><button data-menu="business" aria-expanded="false" aria-controls="business">For businesses <i data-icon="down"></i></button><div class="menu" id="business" hidden><a href="#teams">Train your team</a><a href="https://specialist.travel/why-us/our-clients">List your brand</a><a href="https://specialist.travel/contact">Contact the team</a></div></div>
+   <button class="small-saved" data-action="saved">Saved courses</button>
+   <a class="mobile" href="https://specialist.travel/login">Log in</a>
+   <a class="mobile" href="https://specialist.travel/signup">Get started</a>
+  </nav>
+  <div class="tools">
+  <button class="icon" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+  <button class="icon search" data-action="search" aria-label="Search courses"><i data-icon="search"></i></button>
+  <button class="icon saved" data-action="saved" aria-label="Saved courses"><i data-icon="save"></i></button>
+  <a class="login" href="https://specialist.travel/login">Log in</a>
+  <a class="pill" href="https://specialist.travel/signup">Get started</a>
+  <button class="icon mobile" aria-controls="nav" id="hamburger" aria-expanded="false" aria-label="Toggle navigation"><i data-icon="menu"></i></button></div>
+ </div>
+</header>
+<main>
+ <section class="hero" aria-label="Destination gallery">
+  <div id="scenes"><img src="valley.webp" class="active" alt="Hot air balloons rising over Cappadocia at sunrise" fetchpriority="high"></div>
+  <div class="wrap inside">
+   <div class="pitch">
+    <h1>Know the world.<br><em>Sell it better.</em></h1>
+    <p>Master destinations, resorts and cruises with video courses built for travel professionals.</p>
+    <div class="actions"><button class="pill" data-action="all">Explore courses</button><button class="tour" data-action="tour"><i data-icon="play"></i>How it works</button></div>
+   </div>
+   <div class="slider"><div class="ticks" aria-label="Choose a destination"></div>
+    <div class="slide-nav"><span class="place"><i data-icon="pin"></i><span id="location" aria-live="polite">Cappadocia, Türkiye</span></span>
+    <button class="icon" aria-label="Previous destination" data-slide="-1"><i data-icon="left"></i></button>
+    <button class="icon" aria-label="Next destination" data-slide="1"><i data-icon="right"></i></button></div>
+   </div>
+  </div>
+ </section>
+ <section class="wrap courses" id="courses">
+  <div class="row"><h2 id="heading" tabindex="-1">Featured courses</h2><button id="expand" class="link" data-action="all">View all courses</button></div>
+  <div id="catalog" hidden>
+   <label class="field"><i data-icon="search"></i><input type="search" aria-label="Search courses" placeholder="Search by destination or course" id="query" autocomplete="off"></label>
+   <div id="filters" aria-label="Filter by category"></div>
+  </div>
+  <div id="grid" class="grid"></div>
+  <div class="note">Try a sample lesson and answer a client question. <a href="https://specialist.travel/course-list">See the live catalogue</a></div>
+ </section>
+ <section id="rewards" class="wrap">
+  <div class="reward-image"><img loading="lazy" src="resort.webp" alt="Cliffside resort overlooking the ocean"></div>
+  <div class="reward-copy"><span class="kicker">SPECIALIST REWARDS</span>
+   <h2>See where your training <em>can take you.</em></h2>
+   <p>Complete courses to earn certificates and collect points. Join contests for a chance to experience the places you sell on a familiarisation trip.</p>
+   <a class="pill" href="https://specialist.travel/contests">Explore contests</a>
+  </div>
+ </section>
+ <section id="teams" class="wrap" aria-labelledby="teams-title">
+  <div class="team-photo"><img src="agency.webp" alt="Two travel consultants planning an itinerary together" loading="lazy"></div>
+  <div class="team-copy">
+   <span class="kicker">FOR TRAVEL COMPANIES</span>
+   <h2 id="teams-title">Train your team to <em>sell with confidence.</em></h2>
+   <ul class="benefits">
+    <li><i data-icon="book"></i><h3>Keep training costs low</h3><p>Train the whole team with free or affordable video courses.</p></li>
+    <li><i data-icon="case"></i><h3>Retain your best people</h3><p>Let agents specialise in a field they love, from island stays to cruises.</p></li>
+    <li><i data-icon="chart"></i><h3>Turn enquiries into bookings</h3><p>Help agents explain what a fare includes and why it suits the client.</p></li>
+    <li><i data-icon="medal"></i><h3>FAM trips and industry awards</h3><p>Agents can enter contests to earn trips and industry recognition.</p></li>
+    <li><i data-icon="key"></i><h3>Exclusive client privileges</h3><p>Certified agents can offer eligible clients perks like room upgrades.</p></li>
+    <li><i data-icon="people"></i><h3>Build lasting client trust</h3><p>Match each trip to the client’s interests, budget and pace.</p></li>
+   </ul>
+   <a class="pill" href="https://specialist.travel/why-us/travel-companies">Explore team training</a>
+  </div>
+ </section>
+ <section class="wrap faq" id="faq">
+  <h2>Common questions</h2>
+  <div>
+   <details><summary>Who are these courses for?</summary><p>Travel agents, tour operators and agency teams who want to give clients more informed recommendations about where to stay and what to book.</p></details>
+   <details><summary>How do I start a course?</summary><p><a href="https://specialist.travel/signup">Create an account</a> on Specialist.travel, then choose a course in the <a href="https://specialist.travel/course-list">live catalogue</a>. Try a sample lesson and a client scenario here without signing up.</p></details>
+   <details><summary>What is a familiarisation trip?</summary><p>A familiarisation trip, or FAM trip, lets travel professionals experience a destination or property first-hand. Eligibility and selection depend on the individual promotion.</p></details>
+   <details><summary>Can I train my whole agency?</summary><p>Yes. Visit the <a href="https://specialist.travel/why-us/travel-companies">travel companies page</a> for team training options.</p></details>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <section class="newsletter" aria-labelledby="news-title">
+   <div class="news-intro">
+    <h2 id="news-title">Stay ahead of <em>the industry.</em></h2>
+    <p>Get new courses, contests, FAM trip announcements and travel industry news in your inbox.</p>
+   </div>
+   <a class="pill subscribe" href="https://specialist.travel/#:~:text=Stay%20Ahead%20of%20the%20Industry"><i data-icon="mail"></i>Subscribe on Specialist.travel</a>
+  </section>
+  <div class="directory">
+   <div class="identity">
+    <a class="brand" href="#top" aria-label="Specialist.travel home"><img alt="" src="mark-inverse.svg">specialist<span>.travel</span></a>
+    <strong>TRAIN · INSPIRE · GROW</strong>
+    <p>Video courses for India’s travel professionals, covering resorts, destinations, cruises and theme parks around the world.</p>
+    <a class="linkedin" href="https://www.linkedin.com/company/specialist-travel/"><i data-icon="linkedin"></i>Follow us on LinkedIn</a>
+   </div>
+   <div class="group">
+    <h3>Travel professionals</h3>
+    <a href="https://specialist.travel/why-us/travel-professionals">Why join us</a>
+    <button data-action="all">Browse courses</button>
+    <a href="https://specialist.travel/contests">Contests</a>
+    <a href="https://specialist.travel/signup">Create an account</a>
+    <a href="https://specialist.travel/login">Log in</a>
+   </div>
+   <div class="group">
+    <h3>Our clients</h3>
+    <button data-partner="hotels">Resorts and hotels</button>
+    <button data-partner="tourism">Destination tourism boards</button>
+    <button data-partner="cruises">Cruise lines</button>
+    <button data-partner="parks">Theme parks</button>
+    <a href="#teams">Travel companies</a>
+   </div>
+   <div class="group">
+    <h3>Company</h3>
+    <a href="https://specialist.travel/contact">Contact us</a>
+    <a href="#faq">FAQs</a>
+    <a href="https://specialist.travel/why-us/our-clients">Partner with us</a>
+    <a href="https://specialist.travel/polls">Polls</a>
+    <a href="https://specialist.travel/surveys">Surveys</a>
+   </div>
+  </div>
+  <div class="credits">
+   <span>Concept by Vedansh Joshi</span>
+   <span class="origin"><span aria-hidden="true"></span>Specialist.travel is bootstrapped and built in India</span>
+   <a href="#top">Back to top <i data-icon="up"></i></a>
+  </div>
+ </div>
+</footer>
+<dialog aria-labelledby="modal-title"><button class="icon close" aria-label="Close" data-action="close"><i data-icon="close"></i></button><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
